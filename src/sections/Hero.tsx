@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { Activity, BellRing, ShieldCheck, WifiOff } from 'lucide-react';
 
 const STATS = [
@@ -36,18 +37,18 @@ export function Hero() {
             single NFC tap — completely offline.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3 reveal">
-            <a
-              href="#simulator"
-              className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-primary text-primary-foreground font-semibold shadow-md hover:bg-[hsl(204,80%,14%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            <Link
+              to="/demo"
+              className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-primary text-primary-foreground font-semibold shadow-md hover:opacity-90 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Run the live simulator
-            </a>
-            <a
-              href="#how-it-works"
+            </Link>
+            <Link
+              to="/how-it-works"
               className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-[hsl(199,35%,85%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               See how it works
-            </a>
+            </Link>
           </div>
         </div>
 

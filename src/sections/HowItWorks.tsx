@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { BellRing, Cpu, Nfc, Save, Thermometer } from 'lucide-react';
 import { PIPELINE_STEPS } from '@/data/content';
 
@@ -47,12 +48,12 @@ export function HowItWorks() {
               every thermal excursion — the data regulators and pharmacists actually need.
             </p>
           </div>
-          <a
-            href="#simulator"
+          <Link
+            to="/demo"
             className="inline-flex shrink-0 items-center justify-center h-12 px-6 rounded-full bg-primary-foreground text-primary font-semibold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Watch it react live
-          </a>
+          </Link>
         </div>
       </div>
     </section>

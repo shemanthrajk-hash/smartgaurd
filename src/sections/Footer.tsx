@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { Snowflake } from 'lucide-react';
 import { SDGS, TEAM } from '@/data/content';
 
@@ -58,12 +59,12 @@ export function Footer() {
               costly IoT suites, current solutions ignore package tampering, and rural routes have no reliable
               connectivity. ColdChain Guard closes all four gaps with one ₹2,500 device.
             </p>
-            <a
-              href="#simulator"
+            <Link
+              to="/demo"
               className="mt-5 inline-flex items-center justify-center h-11 px-5 rounded-full bg-white text-primary text-sm font-bold hover:bg-[hsl(187,70%,90%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Back to the live demo
-            </a>
+            </Link>
           </div>
         </div>
 
