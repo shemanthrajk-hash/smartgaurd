@@ -6,7 +6,7 @@ const SEV_STYLE: Record<SimEvent['severity'], { dot: string; text: string }> = {
   info: { dot: 'var(--con-live)', text: 'text-[var(--con-text)]' },
   ok: { dot: 'var(--con-ok)', text: 'text-[var(--con-text)]' },
   warn: { dot: 'var(--con-warn)', text: 'text-[var(--con-text)]' },
-  crit: { dot: 'var(--con-crit)', text: 'text-[#fecaca]' },
+  crit: { dot: 'var(--con-crit)', text: 'text-[var(--con-alert-text)]' },
 };
 
 export function EventLog({ log, onClear }: { log: SimEvent[]; onClear: () => void }) {

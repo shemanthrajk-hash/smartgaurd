@@ -39,6 +39,24 @@
     --warn: 38 92% 50%;
     --crit: 4 84% 60%;
 
+    /* Console theme, light */
+    --con-bg: #eef4f6;
+    --con-panel: #ffffff;
+    --con-panel-2: #f4f8fa;
+    --con-border: #cfdde3;
+    --con-text: #12262f;
+    --con-dim: #526b78;
+    --con-live: #0e7490;
+    --con-ok: #047857;
+    --con-warn: #a16207;
+    --con-crit: #b91c1c;
+    --con-alert-text: #991b1b;
+  }
+}
+
+@layer base {
+  .dark {
+    color-scheme: dark;
     /* Dark console theme — mission control */
     --con-bg: #050810;
     --con-panel: #0c1220;
@@ -50,12 +68,7 @@
     --con-ok: #34d399;
     --con-warn: #fbbf24;
     --con-crit: #f87171;
-  }
-}
-
-@layer base {
-  .dark {
-    color-scheme: dark;
+    --con-alert-text: #fecaca;
     --background: 210 40% 8%;
     --foreground: 200 30% 92%;
     --card: 210 35% 11%;
@@ -171,7 +184,7 @@
   .alert-banner {
     background: rgba(248, 113, 113, 0.12);
     border: 1px solid rgba(248, 113, 113, 0.45);
-    color: #fecaca;
+    color: var(--con-alert-text);
     animation: alert-flash 1s ease-in-out infinite;
   }
 

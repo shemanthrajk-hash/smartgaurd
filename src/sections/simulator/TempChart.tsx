@@ -46,7 +46,7 @@ export function TempChart({ temp, min, max, height = 190 }: TempChartProps) {
       const x = (i: number) => (i / (MAX_POINTS - 1)) * w;
 
       // grid
-      ctx.strokeStyle = 'rgba(26,37,64,0.9)';
+      ctx.strokeStyle = 'var(--con-border)';
       ctx.lineWidth = 1;
       for (let g = 0; g <= 4; g++) {
         const gy = 12 + ((h - 24) / 4) * g;
@@ -63,7 +63,7 @@ export function TempChart({ temp, min, max, height = 190 }: TempChartProps) {
 
       // threshold lines
       ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = 'rgba(52,211,153,0.6)';
+      ctx.strokeStyle = 'var(--con-ok)';
       ctx.beginPath();
       ctx.moveTo(0, y(max));
       ctx.lineTo(w, y(max));
@@ -98,7 +98,7 @@ export function TempChart({ temp, min, max, height = 190 }: TempChartProps) {
           if (i === 0) ctx.moveTo(px, y(v));
           else ctx.lineTo(px, y(v));
         });
-        ctx.strokeStyle = '#22d3ee';
+        ctx.strokeStyle = 'var(--con-live)';
         ctx.lineWidth = 1.8;
         ctx.shadowColor = 'rgba(34,211,238,0.6)';
         ctx.shadowBlur = 6;
@@ -109,13 +109,13 @@ export function TempChart({ temp, min, max, height = 190 }: TempChartProps) {
         const lastY = y(buf[buf.length - 1]);
         ctx.beginPath();
         ctx.arc(w - 2, lastY, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#22d3ee';
+        ctx.fillStyle = 'var(--con-live)';
         ctx.fill();
       }
 
       // threshold labels
       ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(52,211,153,0.85)';
+      ctx.fillStyle = 'var(--con-ok)';
       ctx.fillText(`MAX ${max.toFixed(0)}°C`, 6, Math.max(10, y(max) - 4));
       ctx.fillText(`MIN ${min.toFixed(0)}°C`, 6, Math.min(h - 4, y(min) + 12));
 

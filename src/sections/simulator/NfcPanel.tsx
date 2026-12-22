@@ -54,7 +54,7 @@ export function NfcPanel({ medicine, onSelect, onScanned }: NfcPanelProps) {
             }}
             className={`h-9 px-3 rounded-full text-xs font-medium font-mono-data transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--con-live)] ${
               m.id === medicine.id
-                ? 'bg-[var(--con-live)] text-[#04222b] font-bold'
+                ? 'bg-[var(--con-live)] text-[var(--con-panel)] font-bold'
                 : 'bg-[var(--con-panel-2)] text-[var(--con-dim)] hover:text-[var(--con-text)] border border-[var(--con-border)]'
             }`}
           >
@@ -132,7 +132,7 @@ export function NfcPanel({ medicine, onSelect, onScanned }: NfcPanelProps) {
           <button
             onClick={startScan}
             disabled={scanning}
-            className="mt-3 inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[var(--con-live)] text-[#04222b] text-sm font-bold active:scale-[0.97] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
+            className="mt-3 inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[var(--con-live)] text-[var(--con-panel)] text-sm font-bold active:scale-[0.97] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-60"
           >
             <RefreshCw size={14} aria-hidden /> Scan again
           </button>
