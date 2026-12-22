@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light explainer theme — warm paper + deep clinical teal */
+    --background: 40 23% 97%;
+    --foreground: 204 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 204 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 204 45% 12%;
+    --primary: 204 80% 18%;
+    --primary-foreground: 40 30% 96%;
+    --secondary: 199 35% 90%;
+    --secondary-foreground: 204 60% 16%;
+    --muted: 200 20% 93%;
+    --muted-foreground: 203 12% 40%;
+    --accent: 187 60% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 200 16% 85%;
+    --input: 200 16% 85%;
+    --ring: 187 60% 33%;
+    --radius: 0.875rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 204 80% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Semantic status */
+    --ok: 160 84% 39%;
+    --warn: 38 92% 50%;
+    --crit: 4 84% 60%;
+
+    /* Dark console theme — mission control */
+    --con-bg: #050810;
+    --con-panel: #0c1220;
+    --con-panel-2: #111a2b;
+    --con-border: #1a2540;
+    --con-text: #dbe7f3;
+    --con-dim: #6b7f99;
+    --con-live: #22d3ee;
+    --con-ok: #34d399;
+    --con-warn: #fbbf24;
+    --con-crit: #f87171;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: hsl(187 60% 33% / 0.25);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+  .font-mono-data {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  .micro-label {
+    @apply font-mono-data uppercase tracking-[0.18em] text-[11px] font-medium;
+  }
+
+  /* ---------- Console (dark mission control) ---------- */
+  .console-root {
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(34, 211, 238, 0.07), transparent 60%),
+      radial-gradient(900px 500px at 90% 110%, rgba(52, 211, 153, 0.05), transparent 60%),
+      var(--con-bg);
+    color: var(--con-text);
+    position: relative;
+  }
+  .console-root::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+  .console-panel {
+    background: var(--con-panel);
+    border: 1px solid var(--con-border);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  .console-panel-2 {
+    background: var(--con-panel-2);
+    border: 1px solid var(--con-border);
+    border-radius: 14px;
+  }
+  .console-chip {
+    @apply font-mono-data uppercase tracking-[0.14em] text-[10px] font-medium;
+    color: var(--con-dim);
+  }
+  .console-chip-live {
+    color: var(--con-live);
+  }
+
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--con-ok);
+    box-shadow: 0 0 6px 1px rgba(52, 211, 153, 0.7);
+  }
+  .led-live {
+    background: var(--con-live);
+    box-shadow: 0 0 6px 1px rgba(34, 211, 238, 0.7);
+    animation: led-pulse 1.5s ease-in-out infinite;
+  }
+  .led-crit {
+    background: var(--con-crit);
+    box-shadow: 0 0 8px 2px rgba(248, 113, 113, 0.8);
+    animation: led-blink 0.55s steps(2, jump-none) infinite;
+  }
+  .led-warn {
+    background: var(--con-warn);
+    box-shadow: 0 0 6px 1px rgba(251, 191, 36, 0.7);
+  }
+
+  .alert-banner {
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+    animation: alert-flash 1s ease-in-out infinite;
+  }
+
+  /* thin themed scrollbars */
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--con-border);
+    border-radius: 999px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* ---------- Motion ---------- */
+  @keyframes led-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes led-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+  @keyframes alert-flash {
+    0%, 100% { background-color: rgba(248, 113, 113, 0.16); }
+    50% { background-color: rgba(248, 113, 113, 0.06); }
+  }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    animation: ticker-scroll 42s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes scan-sweep {
+    0% { transform: translateY(-120%); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(420%); opacity: 0; }
+  }
+  .scan-sweep {
+    animation: scan-sweep 1.15s ease-in-out infinite;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: fade-up 0.55s ease-out forwards;
+  }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .float-y {
+    animation: float-y 5s ease-in-out infinite;
+  }
+  @keyframes radar-sweep {
+    to { transform: rotate(360deg); }
+  }
+  .radar-sweep {
+    transform-origin: center;
+    animation: radar-sweep 4.2s linear infinite;
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -240; }
+  }
+  .flow-line {
+    stroke-dasharray: 6 10;
+    animation: dash-flow 6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track,
+  .led-live,
+  .led-crit,
+  .scan-sweep,
+  .float-y,
+  .radar-sweep,
+  .flow-line,
+  .alert-banner {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
+  .reveal.is-visible {
+    animation: none;
+  }
+}
