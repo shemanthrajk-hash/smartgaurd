@@ -35,7 +35,7 @@ export function Budget() {
             ))}
           </div>
 
-          <div className="rounded-2xl bg-primary text-primary-foreground p-6 sm:p-7 shadow-md flex flex-col">
+          <div className="rounded-2xl bg-[hsl(204,80%,18%)] text-white p-6 sm:p-7 shadow-md flex flex-col">
             <p className="micro-label text-[hsl(187,70%,70%)]">Fleet estimator</p>
             <div className="mt-6 flex items-center justify-between">
               <label htmlFor="qty" className="text-sm font-medium">Units to deploy</label>

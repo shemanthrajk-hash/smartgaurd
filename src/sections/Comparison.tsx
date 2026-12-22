@@ -30,7 +30,7 @@ export function Comparison() {
                 <tr
                   key={c.name}
                   className={`border-b border-border align-top ${
-                    c.ours ? 'bg-[hsl(187,55%,93%)] font-medium' : 'hover:bg-muted/60 transition-colors'
+                    c.ours ? 'bg-accent/15 font-medium' : 'hover:bg-muted/60 transition-colors'
                   }`}
                 >
                   <td className="py-4 pr-4">

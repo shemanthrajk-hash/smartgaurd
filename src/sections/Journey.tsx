@@ -5,7 +5,7 @@ const ICONS = [Warehouse, Truck, MapPin];
 
 export function Journey() {
   return (
-    <section id="journey" className="py-20 sm:py-28 bg-[hsl(200,30%,94%)] border-y border-border">
+    <section id="journey" className="py-20 sm:py-28 bg-muted border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="micro-label text-accent mb-4 reveal">One trip, three checkpoints</p>
         <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight max-w-2xl reveal">

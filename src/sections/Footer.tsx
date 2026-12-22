@@ -4,7 +4,7 @@ import { SDGS, TEAM } from '@/data/content';
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-[hsl(204,80%,18%)] text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
         <div className="grid md:grid-cols-3 gap-10">
           <div>
@@ -61,7 +61,7 @@ export function Footer() {
             </p>
             <Link
               to="/demo"
-              className="mt-5 inline-flex items-center justify-center h-11 px-5 rounded-full bg-white text-primary text-sm font-bold hover:bg-[hsl(187,70%,90%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="mt-5 inline-flex items-center justify-center h-11 px-5 rounded-full bg-white text-[hsl(204,80%,18%)] text-sm font-bold hover:bg-[hsl(187,70%,90%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Back to the live demo
             </Link>

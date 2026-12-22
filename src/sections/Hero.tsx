@@ -45,7 +45,7 @@ export function Hero() {
             </Link>
             <Link
               to="/how-it-works"
-              className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-secondary text-secondary-foreground font-semibold hover:bg-[hsl(199,35%,85%)] active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-secondary text-secondary-foreground font-semibold hover:opacity-80 active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               See how it works
             </Link>

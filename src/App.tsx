@@ -13,7 +13,9 @@ import { Simulator } from '@/sections/Simulator';
 
 function Page({ children }: { children: React.ReactNode }) {
   useReveal();
-  useEffect(() => window.scrollTo({ top: 0, behavior: 'instant' }), []);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
   return <main className="pt-28 md:pt-16">{children}</main>;
 }
 

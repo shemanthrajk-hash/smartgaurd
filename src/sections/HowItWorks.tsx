@@ -6,7 +6,7 @@ const ICONS = [Thermometer, Cpu, BellRing, Save, Nfc];
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 bg-[hsl(200,30%,94%)] border-y border-border">
+    <section id="how-it-works" className="py-20 sm:py-28 bg-muted border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="micro-label text-accent mb-4 reveal">Proposed solution · Onboard intelligence</p>
         <h2 className="font-display text-3xl sm:text-5xl font-medium tracking-tight max-w-3xl reveal">
@@ -28,7 +28,7 @@ export function HowItWorks() {
             return (
               <li key={s.n} className="relative rounded-2xl bg-card border border-border p-5 shadow-sm">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="grid place-items-center w-12 h-12 rounded-full bg-primary text-primary-foreground shadow-sm relative z-10">
+                  <span className="grid place-items-center w-12 h-12 rounded-full bg-[hsl(204,80%,18%)] text-white shadow-sm relative z-10">
                     <Icon size={20} strokeWidth={1.9} aria-hidden />
                   </span>
                   <span className="font-mono-data text-xs text-muted-foreground">{s.n}</span>
@@ -40,7 +40,7 @@ export function HowItWorks() {
           })}
         </ol>
 
-        <div className="mt-10 rounded-2xl bg-primary text-primary-foreground p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 reveal">
+        <div className="mt-10 rounded-2xl bg-[hsl(204,80%,18%)] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 reveal">
           <div className="flex-1">
             <p className="micro-label text-[hsl(187,70%,70%)] mb-2">Dual-threshold thermal exposure logging</p>
             <p className="text-lg leading-relaxed">
@@ -50,7 +50,7 @@ export function HowItWorks() {
           </div>
           <Link
             to="/demo"
-            className="inline-flex shrink-0 items-center justify-center h-12 px-6 rounded-full bg-primary-foreground text-primary font-semibold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex shrink-0 items-center justify-center h-12 px-6 rounded-full bg-white text-[hsl(204,80%,18%)] font-semibold active:scale-[0.98] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Watch it react live
           </Link>
